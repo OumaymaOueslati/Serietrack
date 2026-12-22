@@ -1,4 +1,4 @@
-import '../../domain/entities/media_item.dart';
+﻿import '../../domain/entities/media_item.dart';
 import '../../domain/repositories/media_repository.dart';
 import '../datasources/tvmaze_api.dart';
 

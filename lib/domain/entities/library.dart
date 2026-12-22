@@ -1,4 +1,4 @@
-// lib/domain/entities/library.dart
+﻿// lib/domain/entities/library.dart
 // Toute la bibliothèque : les trois listes ensemble.
 import 'library_entry.dart';
 import 'media_item.dart';

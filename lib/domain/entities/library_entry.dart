@@ -1,4 +1,4 @@
-// lib/domain/entities/library_entry.dart
+﻿// lib/domain/entities/library_entry.dart
 // Un titre dans ta bibliothèque : le titre, sa liste, sa progression, sa note.
 import 'episode_progress.dart';
 import 'media_item.dart';

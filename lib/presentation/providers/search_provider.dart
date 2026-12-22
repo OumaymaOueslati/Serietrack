@@ -1,4 +1,5 @@
-import 'package:flutter/foundation.dart';
+﻿import 'package:flutter/foundation.dart';
+import '../../domain/entities/media_item.dart';
 import '../../domain/repositories/media_repository.dart';
 import 'search_state.dart';
 
@@ -36,6 +37,18 @@ class SearchProvider extends ChangeNotifier {
       if (id != _requestId) return;
       _setState(const SearchError('Impossible de charger les résultats.'));
     }
+  }
+
+  // Retrouve un titre déjà chargé : sert à la page Détail (/details/:id).
+  // Cette méthode est dans la CLASSE, à côté de search(), pas dedans.
+  MediaItem? findById(String id) {
+    final current = _state;
+    if (current is SearchLoaded) {
+      for (final item in current.items) {
+        if (item.id == id) return item;
+      }
+    }
+    return null;
   }
 
   void _setState(SearchState newState) {

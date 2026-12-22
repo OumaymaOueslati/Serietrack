@@ -1,4 +1,4 @@
-// lib/data/models/tvmaze_show_model.dart
+﻿// lib/data/models/tvmaze_show_model.dart
 // Couche DATA : ce fichier connaît le format JSON de TVmaze.
 // Il transforme la réponse de l'API en objet Dart, puis en MediaItem.
 

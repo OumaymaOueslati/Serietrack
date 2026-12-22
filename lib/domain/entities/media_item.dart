@@ -1,4 +1,4 @@
-// lib/domain/entities/media_item.dart
+﻿// lib/domain/entities/media_item.dart
 // Couche DOMAIN : du Dart pur, sans Flutter et sans API.
 // Ton cahier appelle cette classe "MediaItem".
 

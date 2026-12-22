@@ -1,4 +1,4 @@
-// lib/domain/entities/episode_progress.dart
+﻿// lib/domain/entities/episode_progress.dart
 // Avancement d'un titre. Pour une série : épisodes vus sur le total.
 // Pour un film : minutes vues sur la durée (règle ajoutée dans le cahier).
 class EpisodeProgress {
