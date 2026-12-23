@@ -14,11 +14,11 @@ Cahier des charges : [Cahier_des_charges_SerieTrackk.md](Cahier_des_charges_Seri
 
 | Accueil | Recherche | Détail |
 |---|---|---|
-| ![Accueil](docs/captures/accueil.png) | ![Recherche](docs/captures/recherche.png) | ![Détail](docs/captures/detail.png) |
+| ![Accueil](docs/captures/accueil.jpg) | ![Recherche](docs/captures/recherche.jpg) | ![Détail](docs/captures/detail.jpg) |
 
 | Ma liste | Réglages (sombre) | Réglages (clair) |
 |---|---|---|
-| ![Ma liste](docs/captures/ma-liste.png) | ![Réglages sombre](docs/captures/reglages-sombre.png) | ![Réglages clair](docs/captures/reglages-clair.png) |
+| ![Ma liste](docs/captures/ma-liste.jpg) | ![Réglages sombre](docs/captures/reglages-sombre.jpg) | ![Réglages clair](docs/captures/reglages-clair.jpg) |
 
 ## Fonctionnalités
 
