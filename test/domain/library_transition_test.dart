@@ -12,7 +12,8 @@ const serie = MediaItem(
 
 void main() {
   test('un titre ajouté deux fois reste dans une seule liste', () {
-    var lib = const Library().add(serie, status: WatchStatus.toWatch, totalUnits: 10);
+    var lib = const Library()
+        .add(serie, status: WatchStatus.toWatch, totalUnits: 10);
     lib = lib.add(serie, status: WatchStatus.watching);
 
     expect(lib.withStatus(WatchStatus.toWatch), isEmpty);
@@ -20,7 +21,7 @@ void main() {
   });
 
   test('le premier épisode passe en cours, le dernier passe dans Vu', () {
-    var lib = const Library().add(serie, totalUnits: 10);
+    final lib = const Library().add(serie, totalUnits: 10);
     var entry = lib.entries['tv-1']!; // "!" accepté dans un test : la clé existe
 
     entry = entry.withProgress(1);
@@ -48,7 +49,7 @@ void main() {
     expect(seen.moveTo(WatchStatus.watching).rating, isNull);
   });
 
-    test('un film à 100 % de sa durée passe dans Vu', () {
+  test('un film à 100 % de sa durée passe dans Vu', () {
     const film = MediaItem(
         id: 'movie-1', type: MediaType.movie, title: 'Film', runtimeMinutes: 120);
     var entry = const Library().add(film, totalUnits: 120).entries['movie-1']!;

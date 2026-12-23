@@ -1,4 +1,4 @@
-﻿import 'package:go_router/go_router.dart';
+import 'package:go_router/go_router.dart';
 import '../pages/app_shell.dart';
 import '../pages/details_page.dart';
 import '../pages/home_page.dart';
@@ -28,11 +28,13 @@ final appRouter = GoRouter(
         ]),
       ],
     ),
-    // Route paramétrée du cahier, hors des onglets : elle s'ouvre par-dessus.
+    // Route paramétrée du cahier. "?from=..." dit d'où l'on vient (pour le Hero).
     GoRoute(
       path: '/details/:id',
-      builder: (context, state) =>
-          DetailsPage(id: state.pathParameters['id'] ?? ''),
+      builder: (context, state) => DetailsPage(
+        id: state.pathParameters['id'] ?? '',
+        scope: state.uri.queryParameters['from'] ?? 'direct',
+      ),
     ),
   ],
 );

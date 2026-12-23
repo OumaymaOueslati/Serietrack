@@ -1,11 +1,11 @@
-﻿import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../domain/entities/watch_status.dart';
 import '../providers/library_provider.dart';
 import '../widgets/media_card.dart';
 
-// Les trois onglets de ton cahier : À voir, En cours, Vu.
+// Les trois onglets du cahier : À voir, En cours, Vu.
 class LibraryPage extends StatelessWidget {
   const LibraryPage({super.key});
 
@@ -17,9 +17,7 @@ class LibraryPage extends StatelessWidget {
         appBar: AppBar(
           title: const Text('Ma liste'),
           bottom: TabBar(
-            tabs: [
-              for (final s in WatchStatus.values) Tab(text: s.label),
-            ],
+            tabs: [for (final s in WatchStatus.values) Tab(text: s.label)],
           ),
         ),
         body: TabBarView(
@@ -46,10 +44,13 @@ class _StatusList extends StatelessWidget {
     return ListView.builder(
       itemCount: entries.length,
       itemBuilder: (context, index) {
-        final item = entries[index].item;
+        final entry = entries[index];
         return MediaCard(
-          item: item,
-          onTap: () => context.push('/details/${item.id}'),
+          item: entry.item,
+          heroScope: 'library',
+          // La progression s'affiche dès qu'un titre est commencé.
+          progress: status == WatchStatus.toWatch ? null : entry.progress,
+          onTap: () => context.push('/details/${entry.item.id}?from=library'),
         );
       },
     );

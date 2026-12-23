@@ -1,6 +1,6 @@
-﻿import 'dart:async';
-import 'package:material_ui/material_ui.dart';
+import 'dart:async';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/search_provider.dart';
 import '../providers/search_state.dart';
@@ -70,7 +70,9 @@ class _SearchPageState extends State<SearchPage> {
                     final item = items[index];
                     return MediaCard(
                       item: item,
-                      onTap: () => context.push('/details/${item.id}'),
+                      heroScope: 'search',
+                      onTap: () =>
+                          context.push('/details/${item.id}?from=search'),
                     );
                   },
                 ),

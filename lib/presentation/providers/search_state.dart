@@ -1,4 +1,4 @@
-﻿import '../../domain/entities/media_item.dart';
+import '../../domain/entities/media_item.dart';
 
 // "sealed" : le compilateur connaît TOUS les cas possibles. Un switch sur
 // SearchState sans l'un d'eux provoque une erreur : c'est le "switch exhaustif".

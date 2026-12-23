@@ -5,7 +5,6 @@ import 'package:serietrack/domain/entities/media_item.dart';
 void main() {
   // Test 1 : une série complète est bien convertie en MediaItem.
   test('fromJson lit une série complète', () {
-    // Faux JSON, identique à ce que renverrait TVmaze.
     final json = {
       'id': 169,
       'name': 'Breaking Bad',
@@ -16,10 +15,8 @@ void main() {
       'summary': '<p>Un <b>professeur</b> change de vie.</p>',
     };
 
-    // On convertit le JSON en modèle, puis en entité du domaine.
     final item = TvMazeShowModel.fromJson(json).toEntity();
 
-    // expect(valeur obtenue, valeur attendue)
     expect(item.id, 'tv-169');
     expect(item.type, MediaType.series);
     expect(item.year, 2008);

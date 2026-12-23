@@ -1,24 +1,36 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'data/datasources/tvmaze_api.dart';
+import 'data/repositories/library_repository_impl.dart';
 import 'data/repositories/media_repository_impl.dart';
 import 'domain/repositories/media_repository.dart';
 import 'presentation/providers/library_provider.dart';
 import 'presentation/providers/search_provider.dart';
 import 'presentation/providers/settings_provider.dart';
+import 'presentation/providers/suggestions_provider.dart';
 import 'presentation/router/app_router.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // On charge les réglages avant d'afficher, pour éviter un flash de thème.
   final settings = SettingsProvider();
-  await settings.load();
-  runApp(SerieTrackApp(settings: settings));
+  final library = LibraryProvider(LibraryRepositoryImpl());
+  // Future.wait lance les deux lectures en parallèle.
+  await Future.wait([settings.load(), library.load()]);
+  runApp(SerieTrackApp(settings: settings, library: library));
 }
 
 class SerieTrackApp extends StatelessWidget {
   final SettingsProvider settings;
-  const SerieTrackApp({super.key, required this.settings});
+  final LibraryProvider library;
+  // Dans les tests, on donne un faux dépôt : aucun réseau n'est utilisé.
+  final MediaRepository? mediaRepository;
+
+  const SerieTrackApp({
+    super.key,
+    required this.settings,
+    required this.library,
+    this.mediaRepository,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,13 +38,18 @@ class SerieTrackApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: settings),
+        ChangeNotifierProvider.value(value: library),
         Provider<MediaRepository>(
-          create: (_) => MediaRepositoryImpl(TvMazeApi()),
+          create: (_) => mediaRepository ?? MediaRepositoryImpl(TvMazeApi()),
         ),
         ChangeNotifierProvider(
           create: (context) => SearchProvider(context.read<MediaRepository>()),
         ),
-        ChangeNotifierProvider(create: (_) => LibraryProvider()),
+        // ".." lance le chargement des suggestions dès la création.
+        ChangeNotifierProvider(
+          create: (context) =>
+              SuggestionsProvider(context.read<MediaRepository>())..load(),
+        ),
       ],
       child: Consumer<SettingsProvider>(
         builder: (context, s, _) => MaterialApp.router(

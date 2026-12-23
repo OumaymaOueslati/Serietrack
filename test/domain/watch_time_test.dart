@@ -10,7 +10,10 @@ void main() {
     const serie = MediaItem(
         id: 'tv-1', type: MediaType.series, title: 'Série', runtimeMinutes: 45);
     const futur = MediaItem(
-        id: 'movie-2', type: MediaType.movie, title: 'Plus tard', runtimeMinutes: 100);
+        id: 'movie-2',
+        type: MediaType.movie,
+        title: 'Plus tard',
+        runtimeMinutes: 100);
 
     var lib = const Library()
         .add(film, status: WatchStatus.watched, totalUnits: 120) // 120 min

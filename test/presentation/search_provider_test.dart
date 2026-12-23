@@ -4,7 +4,6 @@ import 'package:serietrack/domain/repositories/media_repository.dart';
 import 'package:serietrack/presentation/providers/search_provider.dart';
 import 'package:serietrack/presentation/providers/search_state.dart';
 
-// Faux dépôt : il compte les appels, sans aucun réseau.
 class FakeRepository implements MediaRepository {
   int calls = 0;
   List<MediaItem> result = const [];
@@ -16,6 +15,15 @@ class FakeRepository implements MediaRepository {
     if (fail) throw Exception('panne');
     return result;
   }
+
+  @override
+  Future<int?> totalUnits(MediaItem item) async => null;
+
+  @override
+  Future<List<int>?> seasonSizes(MediaItem item) async => null;
+
+  @override
+  Future<List<MediaItem>> suggestions() async => const [];
 }
 
 void main() {

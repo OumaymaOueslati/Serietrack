@@ -1,5 +1,5 @@
-﻿import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _Destination {
   final String label;
@@ -8,7 +8,7 @@ class _Destination {
   const _Destination(this.label, this.icon, this.selectedIcon);
 }
 
-// Le "cadre" commun aux 4 onglets.
+// Le « cadre » commun aux 4 onglets.
 class AppShell extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
   const AppShell({super.key, required this.navigationShell});
