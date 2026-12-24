@@ -69,3 +69,4 @@ flutter test integration_test/app_test.dart -d <appareil>   # test d'intégratio
 ## APK
 
 L'APK de release est disponible dans la section **Releases** du dépôt.
+[Télécharger la dernière version](https://github.com/OumaymaOueslati/Serietrack/releases/latest)
